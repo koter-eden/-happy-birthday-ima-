@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>היומולדת של מירי</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Handwritten Classic Hebrew Font: Amatic SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #FAF6F0;
+            --card-ivory: #FFFDF9;
+            --gold-muted: #C5B388;
+            --gold-dark: #9E8B60;
+            --sage-green: #8FA38B;
+            --blush-pink: #E6B8B7;
+            --dusty-lavender: #A7A9C9;
+            --text-charcoal: #4A443F;
+            --text-soft: #6E655F;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Amatic SC', cursive, sans-serif;
+        }
+
+        body {
+            background-color: #EFE9E0;
+            background-image: radial-gradient(#E3DACD 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-charcoal);
+            font-family: 'Amatic SC', cursive, sans-serif;
+            font-weight: 700;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .serif-title {
+            font-family: 'Amatic SC', cursive, sans-serif;
+        }
+
+        /* Main Invitation Card Container */
+        .invitation-card {
+            background-color: var(--card-ivory);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(230, 184, 183, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(167, 169, 201, 0.08) 0%, transparent 40%);
+            box-shadow: 
+                0 20px 50px rgba(74, 68, 63, 0.12),
+                0 4px 12px rgba(74, 68, 63, 0.05),
+                inset 0 0 40px rgba(250, 246, 240, 0.9);
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            min-height: 640px;
+            margin: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.5s ease;
+        }
+
+        /* Delicate Gold Outer Inner-Frame (matching reference image) */
+        .gold-inner-frame {
+            position: absolute;
+            inset: 14px;
+            border: 1.5px solid var(--gold-muted);
+            border-radius: 14px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .gold-inner-frame::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 0.5px solid rgba(197, 179, 136, 0.45);
+            border-radius: 10px;
+        }
+
+        /* Oval Beaded Frame for Page 1 */
+        .oval-medallion {
+            width: 265px;
+            height: 360px;
+            border-radius: 50%;
+            background: rgba(255, 253, 249, 0.92);
+            border: 2px solid var(--gold-muted);
+            box-shadow: 
+                0 0 0 5px rgba(255, 253, 249, 0.85),
+                0 0 0 7px rgba(197, 179, 136, 0.5),
+                inset 0 0 20px rgba(197, 179, 136, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            z-index: 15;
+        }
+
+        /* Beaded inner ring effect */
+        .oval-medallion::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 50%;
+            border: 2.5px dotted var(--gold-muted);
+            pointer-events: none;
+        }
+
+        /* Step Transitions */
+        .step-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 1.4s ease-in-out, transform 1.4s ease-in-out;
+            z-index: 20;
+            position: relative;
+            width: 100%;
+            flex: 1;
+        }
+
+        .step-section.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Soft Classic Buttons */
+        .btn-classic {
+            background: linear-gradient(135deg, #D5C49E 0%, #BFA97A 100%);
+            color: #FFFDF9;
+            border: 1px solid #B09866;
+            box-shadow: 0 4px 14px rgba(191, 169, 122, 0.35);
+            transition: all 0.25s ease;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-classic:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(191, 169, 122, 0.45);
+        }
+
+        .btn-classic:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline-classic {
+            background: rgba(255, 253, 249, 0.9);
+            color: var(--text-charcoal);
+            border: 1px solid var(--gold-muted);
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-classic:hover {
+            background: #F7F1E6;
+            border-color: var(--gold-dark);
+        }
+
+        /* Scratch Card Container */
+        .scratch-wrapper {
+            position: relative;
+            width: 290px;
+            height: 290px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(74, 68, 63, 0.14);
+            border: 2px solid var(--gold-muted);
+            background: #FFFDF9;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none; /* Critical for smooth mobile scratching */
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            z-index: 5;
+            transition: opacity 1.2s ease;
+        }
+
+        #scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Floating Petals Animation */
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Pulse for Sparkle/Hint */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-gentle {
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Botanical Invitation Card -->
+    <main class="invitation-card" id="main-card">
+        
+        <!-- Decorative Gold Inner Border -->
+        <div class="gold-inner-frame"></div>
+
+        <!-- Botanical Floral Watercolor SVG Overlay (Top & Bottom Corners + Sides) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 440 680" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Soft Watercolor Gradients -->
+                <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F6D5D4" stop-opacity="0.95"/>
+                    <stop offset="70%" stop-color="#E6B3B1" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#D49896" stop-opacity="0.6"/>
+                </radialGradient>
+                <radialGradient id="peachGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FCE3D2" stop-opacity="0.95"/>
+                    <stop offset="75%" stop-color="#F0C2A4" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#DFA582" stop-opacity="0.5"/>
+                </radialGradient>
+                <radialGradient id="lavenderGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D8DAF0" stop-opacity="0.9"/>
+                    <stop offset="75%" stop-color="#A8ACCE" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#878CB3" stop-opacity="0.5"/>
+                </radialGradient>
+                <radialGradient id="butterGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FDF4D7" stop-opacity="0.95"/>
+                    <stop offset="80%" stop-color="#EDD89B" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#D8BC6E" stop-opacity="0.5"/>
+                </radialGradient>
+                <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#B5C7B0" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#7E9679" stop-opacity="0.75"/>
+                </linearGradient>
+            </defs>
+
+            <!-- TOP FLORAL GARLAND -->
+            <g opacity="0.92">
+                <!-- Delicate Stems -->
+                <path d="M40,90 Q110,35 220,32 Q330,35 400,90" fill="none" stroke="#8FA38B" stroke-width="1.3" opacity="0.7"/>
+                <path d="M25,160 Q45,95 95,55" fill="none" stroke="#8FA38B" stroke-width="1.2" opacity="0.65"/>
+                <path d="M415,160 Q395,95 345,55" fill="none" stroke="#8FA38B" stroke-width="1.2" opacity="0.65"/>
+
+                <!-- Sage Leaves -->
+                <ellipse cx="75" cy="52" rx="16" ry="7" transform="rotate(-32 75 52)" fill="url(#sageLeaf)"/>
+                <ellipse cx="125" cy="36" rx="18" ry="7" transform="rotate(-12 125 36)" fill="url(#sageLeaf)"/>
+                <ellipse cx="185" cy="28" rx="16" ry="6" transform="rotate(8 185 28)" fill="url(#sageLeaf)"/>
+                <ellipse cx="265" cy="28" rx="16" ry="6" transform="rotate(-10 265 28)" fill="url(#sageLeaf)"/>
+                <ellipse cx="320" cy="38" rx="18" ry="7" transform="rotate(18 320 38)" fill="url(#sageLeaf)"/>
+                <ellipse cx="370" cy="56" rx="16" ry="7" transform="rotate(35 370 56)" fill="url(#sageLeaf)"/>
+                <ellipse cx="42" cy="105" rx="15" ry="6" transform="rotate(-55 42 105)" fill="url(#sageLeaf)"/>
+                <ellipse cx="398" cy="105" rx="15" ry="6" transform="rotate(55 398 105)" fill="url(#sageLeaf)"/>
+
+                <!-- Blush & Peach Ranunculus / Roses -->
+                <g transform="translate(55, 68)">
+                    <circle r="20" fill="url(#blushGrad)"/>
+                    <circle r="13" fill="none" stroke="#D18E8C" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="7" fill="none" stroke="#C47B79" stroke-width="0.8" opacity="0.7"/>
+                    <circle r="2.5" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(155, 36)">
+                    <circle r="17" fill="url(#peachGrad)"/>
+                    <circle r="10" fill="none" stroke="#D89B78" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="2" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(225, 30)">
+                    <circle r="15" fill="url(#blushGrad)"/>
+                    <circle r="8" fill="none" stroke="#D18E8C" stroke-width="0.7" opacity="0.6"/>
+                    <circle r="2" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(295, 38)">
+                    <circle r="18" fill="url(#peachGrad)"/>
+                    <circle r="11" fill="none" stroke="#D89B78" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="2.5" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(382, 70)">
+                    <circle r="21" fill="url(#blushGrad)"/>
+                    <circle r="13" fill="none" stroke="#D18E8C" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="7" fill="none" stroke="#C47B79" stroke-width="0.8" opacity="0.7"/>
+                    <circle r="2.5" fill="#C9A86A"/>
+                </g>
+
+                <!-- Dusty Lavender Sprigs -->
+                <g fill="url(#lavenderGrad)">
+                    <circle cx="102" cy="42" r="5"/><circle cx="108" cy="36" r="4.5"/><circle cx="96" cy="48" r="4.5"/>
+                    <circle cx="342" cy="46" r="5"/><circle cx="348" cy="52" r="4.5"/><circle cx="335" cy="41" r="4.5"/>
+                    <circle cx="34" cy="132" r="4.5"/><circle cx="38" cy="124" r="4"/>
+                    <circle cx="406" cy="132" r="4.5"/><circle cx="402" cy="124" r="4"/>
+                </g>
+
+                <!-- Pale Buttercup Accents -->
+                <circle cx="195" cy="42" r="7" fill="url(#butterGrad)"/>
+                <circle cx="255" cy="42" r="7" fill="url(#butterGrad)"/>
+                <circle cx="84" cy="84" r="6.5" fill="url(#butterGrad)"/>
+                <circle cx="356" cy="84" r="6.5" fill="url(#butterGrad)"/>
+            </g>
+
+            <!-- BOTTOM FLORAL GARLAND -->
+            <g opacity="0.92" transform="translate(0, 680) scale(1, -1)">
+                <path d="M40,90 Q110,35 220,32 Q330,35 400,90" fill="none" stroke="#8FA38B" stroke-width="1.3" opacity="0.7"/>
+                <path d="M25,160 Q45,95 95,55" fill="none" stroke="#8FA38B" stroke-width="1.2" opacity="0.65"/>
+                <path d="M415,160 Q395,95 345,55" fill="none" stroke="#8FA38B" stroke-width="1.2" opacity="0.65"/>
+
+                <!-- Sage Leaves -->
+                <ellipse cx="75" cy="52" rx="16" ry="7" transform="rotate(-32 75 52)" fill="url(#sageLeaf)"/>
+                <ellipse cx="125" cy="36" rx="18" ry="7" transform="rotate(-12 125 36)" fill="url(#sageLeaf)"/>
+                <ellipse cx="185" cy="28" rx="16" ry="6" transform="rotate(8 185 28)" fill="url(#sageLeaf)"/>
+                <ellipse cx="265" cy="28" rx="16" ry="6" transform="rotate(-10 265 28)" fill="url(#sageLeaf)"/>
+                <ellipse cx="320" cy="38" rx="18" ry="7" transform="rotate(18 320 38)" fill="url(#sageLeaf)"/>
+                <ellipse cx="370" cy="56" rx="16" ry="7" transform="rotate(35 370 56)" fill="url(#sageLeaf)"/>
+
+                <!-- Blush & Peach Blooms -->
+                <g transform="translate(60, 66)">
+                    <circle r="21" fill="url(#peachGrad)"/>
+                    <circle r="13" fill="none" stroke="#D89B78" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="2.5" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(150, 35)">
+                    <circle r="18" fill="url(#blushGrad)"/>
+                    <circle r="10" fill="none" stroke="#D18E8C" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="2" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(220, 32)">
+                    <circle r="16" fill="url(#butterGrad)"/>
+                    <circle r="2" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(290, 36)">
+                    <circle r="18" fill="url(#blushGrad)"/>
+                    <circle r="10" fill="none" stroke="#D18E8C" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="2" fill="#C9A86A"/>
+                </g>
+                <g transform="translate(380, 68)">
+                    <circle r="21" fill="url(#peachGrad)"/>
+                    <circle r="13" fill="none" stroke="#D89B78" stroke-width="0.8" opacity="0.6"/>
+                    <circle r="2.5" fill="#C9A86A"/>
+                </g>
+
+                <!-- Lavender Sprigs -->
+                <g fill="url(#lavenderGrad)">
+                    <circle cx="105" cy="44" r="5"/><circle cx="111" cy="38" r="4.5"/><circle cx="99" cy="50" r="4.5"/>
+                    <circle cx="338" cy="44" r="5"/><circle cx="344" cy="50" r="4.5"/><circle cx="332" cy="39" r="4.5"/>
+                </g>
+            </g>
+        </svg>
+
+        <!-- ==========================================
+             STEP 1: COVER PAGE (ONLY TITLE + CONTINUE)
+             ========================================== -->
+        <section id="step-1" class="step-section active visible px-6 py-12">
+            <div class="oval-medallion">
+                <!-- Delicate Clinking Champagne Glasses Line-Art (matching reference) -->
+                <svg class="w-16 h-14 mb-4 text-[#8C7B5B]" viewBox="0 0 80 65" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Sparkles -->
+                    <line x1="40" y1="4" x2="40" y2="10"/>
+                    <line x1="33" y1="7" x2="36" y2="11"/>
+                    <line x1="47" y1="7" x2="44" y2="11"/>
+                    <!-- Left Glass -->
+                    <g transform="rotate(-14 32 35)">
+                        <path d="M24 14 H36 L34 30 C33.5 34 26.5 34 26 30 Z"/>
+                        <line x1="30" y1="33" x2="30" y2="50"/>
+                        <line x1="23" y1="50" x2="37" y2="50"/>
+                        <path d="M25.2 21 Q30 23 34.8 21" stroke-opacity="0.6"/>
+                    </g>
+                    <!-- Right Glass -->
+                    <g transform="rotate(14 48 35)">
+                        <path d="M44 14 H56 L54 30 C53.5 34 46.5 34 46 30 Z"/>
+                        <line x1="50" y1="33" x2="50" y2="50"/>
+                        <line x1="43" y1="50" x2="57" y2="50"/>
+                        <path d="M45.2 21 Q50 23 54.8 21" stroke-opacity="0.6"/>
+                    </g>
+                </svg>
+
+                <!-- Main Title Only -->
+                <h1 class="serif-title text-5xl sm:text-6xl font-bold text-[#4A443F] leading-none tracking-wide">
+                    היומולדת<br>של מירי
+                </h1>
+
+                <!-- Subtle Divider -->
+                <div class="w-12 h-[1px] bg-[#C5B388] my-5"></div>
+
+                <!-- Gentle Continue Button -->
+                <button onclick="goToStep(2)" class="btn-classic px-8 py-2.5 rounded-full text-2xl cursor-pointer">
+                    לפתיחת ההזמנה
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 2: GUESSING GAME
+             ========================================== -->
+        <section id="step-2" class="step-section px-7 py-14 text-center">
+            <div class="bg-[#FFFDF9]/90 backdrop-blur-sm border border-[#E5D9C3] rounded-2xl p-6 sm:p-7 w-full max-w-sm shadow-sm">
+                <div class="text-3xl mb-1">✨</div>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-[#4A443F] mb-1">
+                    רגע לפני שמגלים...
+                </h2>
+                <p class="text-[#6E655F] text-2xl mb-5 leading-snug">
+                    יש לך ניחוש מה אנחנו מתכננים לחגוג לך?
+                </p>
+
+                <!-- Quick Guess Chips -->
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <button type="button" onclick="selectQuickGuess('סופ״ש מפנק ורגוע')" class="btn-outline-classic px-4 py-1.5 rounded-full text-xl font-bold cursor-pointer">
+                        סופ״ש מפנק ורגוע
+                    </button>
+                    <button type="button" onclick="selectQuickGuess('קמפינג')" class="btn-outline-classic px-4 py-1.5 rounded-full text-xl font-bold cursor-pointer">
+                        קמפינג
+                    </button>
+                    <button type="button" onclick="selectQuickGuess('אולם עם כל המשפחה, חברים ומכרים')" class="btn-outline-classic px-4 py-1.5 rounded-full text-xl font-bold cursor-pointer">
+                        אולם עם כל המשפחה, חברים ומכרים
+                    </button>
+                    <button type="button" onclick="selectQuickGuess('יומולדת שווה במקדונלדס')" class="btn-outline-classic px-4 py-1.5 rounded-full text-xl font-bold cursor-pointer">
+                        יומולדת שווה במקדונלדס
+                    </button>
+                </div>
+
+                <!-- Custom Guess Input -->
+                <div class="relative mb-4">
+                    <input 
+                        type="text" 
+                        id="guess-input" 
+                        placeholder="או תכתבי כאן ניחוש משלך..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-[#D8CBB3] bg-[#FAF6F0]/70 text-center text-[#4A443F] placeholder-[#9C9187] focus:outline-none focus:border-[#BFA97A] text-2xl font-bold"
+                    />
+                </div>
+
+                <!-- Feedback Message Area -->
+                <div id="guess-feedback" class="hidden mb-4 p-3 rounded-xl bg-[#F5EFE6] border border-[#E2D5BE] text-[#5C5349] text-xl font-bold transition-all">
+                </div>
+
+                <button id="guess-submit-btn" onclick="submitGuess()" class="btn-classic w-full py-2.5 rounded-full text-2xl cursor-pointer">
+                    בואי נבדוק אם צדקת!
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 3: MOBILE-FRIENDLY SCRATCH CARD
+             ========================================== -->
+        <section id="step-3" class="step-section px-6 py-12 text-center">
+            <div class="mb-4">
+                <span class="inline-block px-4 py-1 rounded-full bg-[#F5EFE6] text-[#8C7B5B] text-lg font-bold tracking-wide mb-2 border border-[#E5D9C3]">
+                    הפתעה מחכה מתחת
+                </span>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-[#4A443F] leading-tight">
+                    כדי לגלות את פרטי ההזמנה –<br>גרדי פה
+                </h2>
+                <p class="text-xl text-[#8A7F76] mt-1 float-gentle">
+                    👆 העבירי את האצבע על הריבוע המוזהב
+                </p>
+            </div>
+
+            <!-- Scratch Card Box -->
+            <div class="scratch-wrapper mx-auto my-2" id="scratch-container">
+                <!-- Underlying Teaser Content revealed as she scratches -->
+                <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-[#FFFDF9] to-[#F7F0E4]">
+                    <div class="text-4xl mb-2">🥂</div>
+                    <p class="serif-title text-3xl font-bold text-[#4A443F] mb-1">
+                        סופ״ש של יומולדת!
+                    </p>
+                    <p class="text-2xl font-bold text-[#8C7B5B]">
+                        24–26 בדצמבר
+                    </p>
+                    <p class="text-xl text-[#6E655F] mt-1">
+                        מושב רחוב • עמק המעיינות
+                    </p>
+                    <div class="mt-3 text-lg text-[#9E8B60] font-bold">
+                        עוד רגע עוברים להזמנה המלאה...
+                    </div>
+                </div>
+
+                <!-- Interactive Canvas Overlay -->
+                <canvas id="scratch-canvas"></canvas>
+            </div>
+
+            <!-- Fallback Skip Link for Accessibility -->
+            <button onclick="revealFullInvitation()" class="mt-5 text-xl font-bold text-[#8C7B5B] underline underline-offset-4 hover:text-[#4A443F] cursor-pointer bg-transparent border-none">
+                או לחצי כאן לחשיפה מהירה
+            </button>
+        </section>
+
+        <!-- ==========================================
+             STEP 4: FULL INVITATION DETAILS
+             ========================================== -->
+        <section id="step-4" class="step-section px-6 py-12 text-center">
+            <div class="w-full max-w-sm bg-[#FFFDF9]/92 backdrop-blur-sm border border-[#E6DAC6] rounded-2xl px-5 py-6 shadow-sm my-2">
+                
+                <!-- Header -->
+                <p class="text-lg tracking-wider text-[#9E8B60] font-bold mb-0.5">
+                    חוגגים לך בענק
+                </p>
+                <h2 class="serif-title text-4xl sm:text-5xl font-bold text-[#4A443F] mb-3 leading-none">
+                    היומולדת של מירי
+                </h2>
+
+                <!-- Dates Pill -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6EFE4] border border-[#E2D3B9] text-[#574E45] font-bold text-xl mb-4">
+                    <span>🗓️</span>
+                    <span>24–26 בדצמבר | חמישי עד שבת</span>
+                </div>
+
+                <!-- Warm, Natural Story About the Area & House -->
+                <p class="text-[#59514A] text-2xl leading-snug mb-4 text-center">
+                    ארזנו לך סופ״ש רגוע וכיפי ב<strong class="font-bold text-[#4A443F]">מושב רחוב</strong> שבעמק המעיינות – בין שדות ירוקים, אוויר צלול של דצמבר והמעיינות היפים של האזור. מחכה לנו שם בית פרטי ומפנק עם <strong class="font-bold text-[#8C7B5B]">ג׳קוזי מפנק, חם ומרגיע</strong>, בדיוק כמו שמגיע לך.
+                </p>
+
+                <!-- Divider -->
+                <div class="w-16 h-[1px] bg-[#DFD2BC] mx-auto my-3"></div>
+
+                <!-- Participants List -->
+                <div class="mb-4">
+                    <p class="text-lg font-bold text-[#9E8B60] mb-0.5">מי בא לחגוג איתך?</p>
+                    <p class="text-2xl text-[#4A443F] leading-snug">
+                        עדן ואושר, נטע ואלון,<br>
+                        וכמובן <span class="font-bold text-[#8C7B5B]">ארבל</span> הנכדה המתוקה 💕
+                    </p>
+                </div>
+
+                <!-- Location & Navigation Links -->
+                <div class="bg-[#FAF6F0] rounded-xl p-3.5 border border-[#E8DEC9] mb-5">
+                    <div class="flex items-center justify-center gap-1.5 text-xl font-bold text-[#4A443F] mb-2.5">
+                        <span>📍</span>
+                        <span>מושב רחוב (עמק המעיינות)</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <!-- Waze Direct Link -->
+                        <a href="https://waze.com/ul?q=%D7%9E%D7%95%D7%A9%D7%91%20%D7%A8%D7%97%D7%95%D7%91&navigate=yes" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white border border-[#D8CBB3] text-[#4A443F] text-xl font-bold hover:bg-[#F5EFE6] transition shadow-2xs">
+                            <span>🚗</span>
+                            <span>ניווט ב-Waze</span>
+                        </a>
+
+                        <!-- Airbnb Link -->
+                        <a href="https://he.airbnb.com/rooms/1541230980020914596" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white border border-[#D8CBB3] text-[#4A443F] text-xl font-bold hover:bg-[#F5EFE6] transition shadow-2xs">
+                            <span>🏡</span>
+                            <span>הצצה למקום</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cute RSVP Section -->
+                <div id="rsvp-container">
+                    <button id="rsvp-btn" onclick="confirmRSVP()" class="btn-classic w-full py-3 px-6 rounded-full text-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>ברור שאני באה!</span>
+                        <span>🥂</span>
+                    </button>
+                </div>
+
+                <!-- Confirmed RSVP State (Hidden initially) -->
+                <div id="rsvp-confirmed" class="hidden p-3.5 rounded-2xl bg-[#F2F6F0] border border-[#C5D6BE] text-[#495E42] transition-all">
+                    <p class="font-bold text-2xl mb-0.5">יש! איזה כיף לנו! 🎉</p>
+                    <p class="text-xl">תתכונני לסופ״ש בלתי נשכח, אוהבים המון ❤️</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let currentStep = 1;
+        let scratchInitialized = false;
+        let isRevealed = false;
+
+        /**
+         * Smooth navigation between steps with extended transition
+         */
+        function goToStep(stepNumber) {
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${stepNumber}`);
+
+            if (!nextEl || currentStep === stepNumber) return;
+
+            if (currentEl) {
+                currentEl.classList.remove('visible');
+                setTimeout(() => {
+                    currentEl.classList.remove('active');
+                    nextEl.classList.add('active');
+                    
+                    // Force reflow for smooth fade-in
+                    void nextEl.offsetWidth;
+                    nextEl.classList.add('visible');
+
+                    if (stepNumber === 3 && !scratchInitialized) {
+                        initScratchCard();
+                        scratchInitialized = true;
+                    }
+                }, 1250);
+            } else {
+                nextEl.classList.add('active');
+                void nextEl.offsetWidth;
+                nextEl.classList.add('visible');
+            }
+
+            currentStep = stepNumber;
+        }
+
+        /**
+         * Transition cleanly from Scratch Card to Step 4 with an unhurried pause
+         */
+        function revealFullInvitation() {
+            if (isRevealed) return;
+            isRevealed = true;
+
+            const canvas = document.getElementById('scratch-canvas');
+            if (canvas) {
+                canvas.style.opacity = '0';
+            }
+
+            // Give her plenty of time to read the revealed card before transitioning smoothly to Step 4
+            setTimeout(() => {
+                goToStep(4);
+                setTimeout(() => {
+                    launchBotanicalPetals(18);
+                }, 800);
+            }, 2500);
+        }
+
+        /**
+         * Step 2: Fill quick guess chip and submit
+         */
+        function selectQuickGuess(text) {
+            const input = document.getElementById('guess-input');
+            if (input) {
+                input.value = text;
+            }
+            submitGuess();
+        }
+
+        /**
+         * Step 2: Evaluate guess playfully and proceed to Scratch Card
+         */
+        function submitGuess() {
+            const input = document.getElementById('guess-input');
+            const feedback = document.getElementById('guess-feedback');
+            const btn = document.getElementById('guess-submit-btn');
+            const guessVal = input.value.trim();
+
+            feedback.classList.remove('hidden');
+            
+            if (guessVal.includes('רחוב') || guessVal.includes('מעיינות') || guessVal.includes('ג׳קוזי') || guessVal.includes('גקוזי') || guessVal.includes('מפנק')) {
+                feedback.innerHTML = 'וואו, קראת לנו את המחשבות! 😉 בואי נגלה את כל הפרטים...';
+            } else if (guessVal.length > 0) {
+                feedback.innerHTML = `״${guessVal}״ – אחלה כיוון! 😉 בואי נגלה מה באמת מחכה לך...`;
+            } else {
+                feedback.innerHTML = 'שומרת על זכות השתיקה? 😉 בואי נגלה לאן נוסעים...';
+            }
+
+            btn.textContent = 'מכינים את ההפתעה...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                goToStep(3);
+            }, 2200);
+        }
+
+        /**
+         * Step 3: Initialize Mobile & Desktop HTML5 Scratch Card
+         */
+        function initScratchCard() {
+            const container = document.getElementById('scratch-container');
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+
+            // Handle high-DPI mobile screens cleanly
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+
+            // Paint Champagne-Gold Shimmer Foil Texture
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#DFCFAF');
+            grad.addColorStop(0.35, '#C8B282');
+            grad.addColorStop(0.65, '#E3D4B7');
+            grad.addColorStop(1, '#B89F6D');
+
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle decorative shimmer dots on foil
+            ctx.fillStyle = 'rgba(255, 253, 249, 0.25)';
+            for (let i = 0; i < 90; i++) {
+                const x = Math.random() * width;
+                const y = Math.random() * height;
+                const r = Math.random() * 1.8;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Inner dashed decorative frame on the scratch foil
+            ctx.strokeStyle = 'rgba(255, 253, 249, 0.65)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 5]);
+            ctx.strokeRect(14, 14, width - 28, height - 28);
+            ctx.setLineDash([]);
+
+            // Prompt Text directly on foil
+            ctx.fillStyle = '#4A443F';
+            ctx.font = 'bold 34px "Amatic SC", cursive, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('גרדי כאן ✨', width / 2, height / 2 - 14);
+
+            ctx.font = 'bold 24px "Amatic SC", cursive, sans-serif';
+            ctx.fillStyle = '#5C5349';
+            ctx.fillText('לגילוי ההפתעה', width / 2, height / 2 + 20);
+
+            // Scratching Mechanics
+            let isDrawing = false;
+            let lastPoint = null;
+            let strokeCount = 0;
+
+            function getPosition(e) {
+                const rect = canvas.getBoundingClientRect();
+                let clientX, clientY;
+                if (e.touches && e.touches.length > 0) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            function scratch(pos) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.lineWidth = 44; // Generous finger-friendly brush size
+
+                ctx.beginPath();
+                if (lastPoint) {
+                    ctx.moveTo(lastPoint.x, lastPoint.y);
+                    ctx.lineTo(pos.x, pos.y);
+                } else {
+                    ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+                }
+                ctx.stroke();
+                lastPoint = pos;
+
+                strokeCount++;
+                // Check cleared percentage periodically for smooth performance
+                if (strokeCount % 12 === 0 && !isRevealed) {
+                    checkScratchPercentage();
+                }
+            }
+
+            function checkScratchPercentage() {
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const pixels = imageData.data;
+                let transparentPixels = 0;
+                // Sample every 16th pixel for fast mobile execution
+                const step = 16 * 4;
+                let totalSampled = 0;
+
+                for (let i = 3; i < pixels.length; i += step) {
+                    totalSampled++;
+                    if (pixels[i] < 128) {
+                        transparentPixels++;
+                    }
+                }
+
+                const percentCleared = (transparentPixels / totalSampled) * 100;
+                if (percentCleared > 42) {
+                    revealFullInvitation();
+                }
+            }
+
+            // Mouse Events
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                lastPoint = getPosition(e);
+                scratch(lastPoint);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                scratch(getPosition(e));
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDrawing = false;
+                lastPoint = null;
+            });
+
+            // Touch Events (Mobile First)
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                lastPoint = getPosition(e);
+                scratch(lastPoint);
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (!isDrawing) return;
+                scratch(getPosition(e));
+            }, { passive: false });
+
+            canvas.addEventListener('touchend', () => {
+                isDrawing = false;
+                lastPoint = null;
+            });
+        }
+
+        /**
+         * Step 4: Cute RSVP Confirmation + Petal Celebration
+         */
+        function confirmRSVP() {
+            const btnContainer = document.getElementById('rsvp-container');
+            const confirmedBox = document.getElementById('rsvp-confirmed');
+
+            btnContainer.classList.add('hidden');
+            confirmedBox.classList.remove('hidden');
+
+            launchBotanicalPetals(35);
+        }
+
+        /**
+         * Creates delicate falling flower petals & gold sparkles
+         */
+        function launchBotanicalPetals(count) {
+            const colors = ['#E6B8B7', '#F2C6A7', '#C5B388', '#A7A9C9', '#B5C7B0'];
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    
+                    const size = 10 + Math.random() * 10;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const duration = 2.8 + Math.random() * 2.2;
+
+                    petal.style.left = `${left}vw`;
+                    petal.style.width = `${size}px`;
+                    petal.style.height = `${size * 0.75}px`;
+                    petal.style.backgroundColor = color;
+                    petal.style.borderRadius = '60% 40% 60% 40%';
+                    petal.style.animationDuration = `${duration}s`;
+                    petal.style.boxShadow = '0 2px 5px rgba(0,0,0,0.06)';
+
+                    document.body.appendChild(petal);
+
+                    setTimeout(() => {
+                        petal.remove();
+                    }, duration * 1000);
+                }, i * 65);
+            }
+        }
+    </script>
+</body>
+</html>
